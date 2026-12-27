@@ -1,7 +1,7 @@
 {
   "id": "youtube-safari",
   "name": "YouTube in Safari",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.5.0",
   "description": "Open YouTube links in Safari on iOS, preserving playback timestamps.",
   "author": "chupaniko",

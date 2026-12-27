@@ -2,11 +2,17 @@
   "name": "obsidian-youtube-safari",
   "private": true,
   "license": "MIT",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "chupaniko",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "tsc && esbuild src/main.ts --bundle --platform=browser --format=cjs --target=es2020 --external:obsidian --outfile=dist/main.js && cp manifest.json dist/",
     "test": "node --test",
     "deploy:local": "npm run build && node scripts/deploy-local.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "typescript": "^5.9.3"
   }
 }

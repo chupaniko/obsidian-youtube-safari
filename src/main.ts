@@ -1,9 +1,9 @@
-const { Plugin, Platform, Notice } = require("obsidian");
+import { Plugin, Platform, Notice } from "obsidian";
 
 // Resolve short links locally: a network redirect from youtu.be could invoke YouTube.
-function toSafariUrl(value) {
+function toSafariUrl(value: unknown): string | null {
   if (typeof value !== "string") return null;
-  let url;
+  let url: URL;
   try {
     url = new URL(value);
   } catch (_) {
@@ -27,13 +27,13 @@ function toSafariUrl(value) {
   return "x-safari-https:" + url.href.slice(url.protocol.length);
 }
 
-module.exports = class YouTubeSafariPlugin extends Plugin {
+export = class YouTubeSafariPlugin extends Plugin {
   onload() {
     if (!Platform.isIosApp) return;
 
     this.registerDomEvent(window, "click", (event) => {
       if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const element = event.target?.closest ? event.target : event.target?.parentElement;
+      const element = event.target instanceof Element ? event.target : (event.target as Node | null)?.parentElement;
       const link = element?.closest("a[href]");
       if (!link) return;
       const url = toSafariUrl(link.getAttribute("href"));
@@ -64,7 +64,7 @@ module.exports = class YouTubeSafariPlugin extends Plugin {
     });
   }
 
-  openSafari(url) {
+  openSafari(url: string) {
     try {
       // Let Obsidian Mobile hand the custom scheme to iOS. No native bridge required.
       window.open(url, "_blank");
